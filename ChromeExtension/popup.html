@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Auto Eval Bot</title>
+  <!-- Load FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --success: #2ecc71;
+      --danger: #e74c3c;
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --text: #2b2d42;
+      --text-muted: #8d99ae;
+      --border: #e9ecef;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      width: 280px;
+      padding: 0;
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), #3f37c9);
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .container {
+      padding: 0 20px 20px 20px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d99ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-start {
+      background-color: var(--success);
+      color: white;
+    }
+
+    .btn-start:hover {
+      background-color: #27ae60;
+      box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+    }
+
+    .btn-stop {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn-stop:hover {
+      background-color: #c0392b;
+      box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+    }
+
+    .status-card {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      text-align: center;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.3s;
+    }
+
+    .status-standby {
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+    }
+
+    .status-active {
+      color: var(--success);
+      background-color: rgba(46, 204, 113, 0.1);
+      border: 1px solid rgba(46, 204, 113, 0.2);
+    }
+    
+    .status-icon {
+      font-size: 14px;
+    }
+
+    .pulse {
+      animation: pulse-animation 2s infinite;
+    }
+
+    @keyframes pulse-animation {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3><i class="fa-solid fa-robot"></i> ระบบประเมินอัตโนมัติ</h3>
+  </div>
+  
+  <div class="container">
+    <div class="form-group">
+      <label for="scoreType"><i class="fa-solid fa-star"></i> เลือกรูปแบบคะแนน</label>
+      <select id="scoreType">
+        <optgroup label="แบบสุ่ม (แนะนำ)">
+          <option value="random45">สุ่มคะแนน 4 สลับ 5 (เนียนๆ)</option>
+          <option value="random34">สุ่มคะแนน 3 สลับ 4 (ปานกลาง)</option>
+        </optgroup>
+        <optgroup label="แบบคงที่">
+          <option value="5">ให้คะแนน 5 (มากที่สุด) ทุกข้อ</option>
+          <option value="4">ให้คะแนน 4 (มาก) ทุกข้อ</option>
+          <option value="3">ให้คะแนน 3 (ปานกลาง) ทุกข้อ</option>
+          <option value="2">ให้คะแนน 2 (น้อย) ทุกข้อ</option>
+          <option value="1">ให้คะแนน 1 (ปรับปรุง) ทุกข้อ</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <button id="btnStart" class="btn btn-start"><i class="fa-solid fa-play"></i> เริ่มประเมินทุกวิชา</button>
+    <button id="btnStop" class="btn btn-stop" style="display: none;"><i class="fa-solid fa-stop"></i> หยุดการทำงาน</button>
+    
+    <div class="status-card status-standby" id="statusCard">
+      <i class="fa-solid fa-circle-info status-icon"></i>
+      <span id="statusText">รอการสั่งงาน</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

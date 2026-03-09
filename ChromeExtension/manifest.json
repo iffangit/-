@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Eval Thamavitya (Auto Evaluate Bot)",
+  "version": "1.0",
+  "description": "บอทช่วยประเมินอาจารย์อัตโนมัติ สำหรับระบบโรงเรียน",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "เริ่มประเมินอัตโนมัติ"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
